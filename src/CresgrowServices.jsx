@@ -3,67 +3,124 @@ import { motion } from 'framer-motion';
 import { 
   Globe, Smartphone, Cloud, Code2, 
   PenTool, Fingerprint, 
-  TrendingUp, Megaphone, Zap, MoveUpRight 
+  TrendingUp, Megaphone, Zap, MoveUpRight,
+  Target, Search, Users, Video, Bot,
+  Layers, Mail, Palette, MessageSquare
 } from 'lucide-react';
 
 const servicesData = [
   {
-    category: "Engineering & Architecture",
+    category: "Advertising",
     services: [
       {
-        title: "Website Development",
-        desc: "Fast, secure, and beautiful websites that work perfectly on any device and are built to turn your visitors into paying customers.",
-        icon: <Globe strokeWidth={1} size={40} />
+        title: "Paid Social",
+        desc: "Reach your ideal audience with targeted campaigns across Meta, TikTok, and more, built to drive measurable results.",
+        icon: <Target strokeWidth={1} size={40} />
       },
       {
-        title: "Software Development",
-        desc: "We build custom, powerful software tailored from scratch to solve your exact business challenges and streamline your daily operations.",
-        icon: <Code2 strokeWidth={1} size={40} />
+        title: "Google Advertising",
+        desc: "Capture high-intent customers exactly when they're looking for your solution through paid search and YouTube campaigns.",
+        icon: <Search strokeWidth={1} size={40} />
       },
       {
-        title: "Mobile Apps",
-        desc: "High-quality iOS and Android applications that keep your business right in your customers' pockets, beautifully designed and easy to use.",
-        icon: <Smartphone strokeWidth={1} size={40} />
-      },
-      {
-        title: "Cloud Solutions",
-        desc: "Secure, reliable online infrastructure setup so your business applications can run smoothly and safely from anywhere in the world.",
-        icon: <Cloud strokeWidth={1} size={40} />
+        title: "Influencer Advertising",
+        desc: "Build instant credibility and expand your market reach through authentic partnerships with trusted creators.",
+        icon: <Users strokeWidth={1} size={40} />
       }
     ]
   },
   {
-    category: "Design & Identity",
+    category: "Ad Creation",
     services: [
       {
-        title: "UI/UX Design",
-        desc: "Clean, intuitive designs that make it incredibly easy for your customers to navigate your website and enjoy using your digital products.",
+        title: "Marketing Design",
+        desc: "Professional flyers, posters, banners, advertisements, event materials, and social media creatives impossible to ignore.",
         icon: <PenTool strokeWidth={1} size={40} />
       },
       {
-        title: "Brand Identity",
-        desc: "Memorable logos, colors, and visual styling that give your business a strong, professional, and undeniable voice in the market.",
-        icon: <Fingerprint strokeWidth={1} size={40} />
+        title: "Motion Graphic Design",
+        desc: "Bring your message and brand narrative to life with eye-catching, high-production animated visuals.",
+        icon: <Zap strokeWidth={1} size={40} />
+      },
+      {
+        title: "Human UGC Ads",
+        desc: "Real creator-driven content that builds deep trust, cuts through noise, and encourages immediate customer action.",
+        icon: <Video strokeWidth={1} size={40} />
+      },
+      {
+        title: "AI UGC Ads",
+        desc: "Authentic-looking AI-generated video assets engineered to stop the scroll and rapidly scale your acquisition loops.",
+        icon: <Bot strokeWidth={1} size={40} />
       }
     ]
   },
   {
-    category: "Growth & Operations",
+    category: "Web Solutions",
     services: [
       {
-        title: "Business Automation",
-        desc: "Smart tools that automatically handle your boring, repetitive daily tasks, saving your team hours of work and reducing human error.",
-        icon: <Zap strokeWidth={1} size={40} />
+        title: "Full Website Development",
+        desc: "A high-performance website explicitly designed to build trust, generate qualified leads, and support exponential business growth.",
+        icon: <Globe strokeWidth={1} size={40} />
       },
       {
-        title: "SEO (Search Optimization)",
-        desc: "Proven strategies that push your website to the top of Google search results so that more people can actually find your business online.",
+        title: "Landing Pages",
+        desc: "Purpose-built conversion engines engineered to turn raw click traffic into high-value inquiries, sign-ups, and direct sales.",
+        icon: <Layers strokeWidth={1} size={40} />
+      }
+    ]
+  },
+  {
+    category: "Growth Marketing",
+    services: [
+      {
+        title: "SEO",
+        desc: "Advanced search positioning strategies that help the right customers find your business organically when they need you most.",
         icon: <TrendingUp strokeWidth={1} size={40} />
       },
       {
-        title: "Digital Marketing",
-        desc: "Targeted online campaigns and strategies that put your brand directly in front of the people who are most likely to buy from you.",
+        title: "Email Marketing",
+        desc: "Turn incoming leads into fiercely loyal brand advocates with intelligent automated email sequences and retention funnels.",
+        icon: <Mail strokeWidth={1} size={40} />
+      },
+      {
+        title: "Influencer Marketing",
+        desc: "Strategic long-term collaborations with industry creators to expand your ecosystem and drive sustainable performance results.",
         icon: <Megaphone strokeWidth={1} size={40} />
+      }
+    ]
+  },
+  {
+    category: "Content & Branding",
+    services: [
+      {
+        title: "Content Strategy",
+        desc: "Data-driven roadmaps mapping out exactly what to post, when to publish, and why it consistently drives revenue results.",
+        icon: <Code2 strokeWidth={1} size={40} />
+      },
+      {
+        title: "Content Creation",
+        desc: "High-quality, immersive multi-format content that captures attention, retains interest, and keeps your audience deeply engaged.",
+        icon: <MessageSquare strokeWidth={1} size={40} />
+      },
+      {
+        title: "Graphic Design",
+        desc: "Cohesive visual systems and professional assets that make your brand instantly recognizable and memorable.",
+        icon: <Palette strokeWidth={1} size={40} />
+      }
+    ]
+  },
+  {
+    category: "Social Media Growth",
+    services: [
+      {
+        title: "Organic Social Media Marketing",
+        desc: "Grow your brand presence organically with strategic content frameworks that build authentic relationships over time.",
+        icon: <Fingerprint strokeWidth={1} size={40} />
+      },
+      {
+        title: "Social Media Management",
+        desc: "Stay active, consistent, and culturally relevant across all channels without spending your internal team's precious hours.",
+        icon: <Smartphone strokeWidth={1} size={40} />
       }
     ]
   }
@@ -135,7 +192,7 @@ const CresgrowServices = () => {
                     variants={fadeUpVariant}
                     className="font-serif italic text-slate-400 mb-2 text-2xl sm:text-3xl"
                   >
-                    Phase 0{index + 1}
+                    Phase {index < 9 ? `0${index + 1}` : index + 1}
                   </motion.h3>
                   <motion.h4 
                     initial="hidden"
