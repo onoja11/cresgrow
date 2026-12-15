@@ -36,7 +36,8 @@ Vite's local development/preview server does not execute Vercel functions. Use `
 ## Content and launch details
 
 - `hello@cresgrow.com` and Jos, Nigeria are retained from the original site. Confirm that the inbox is owned and monitored before launch. If changing it, update the visible links and fallback in `src/App.jsx`, the metadata in `index.html`, and `CRESGROW_TO_EMAIL`.
-- FORME, STILL STUDIO and OFFGRID are explicitly labelled self-initiated concepts. They are not claims of commissioned client work, completed ad films or measured results.
+- `public/videos/video1.mp4` is the supplied Cresgrow AI video example featuring Tangem (43 seconds, 640×360). Its poster is a frame from the clip. It loads only when the project dialog opens and uses native controls with inline mobile playback. No client relationship or campaign results are claimed. A visual description accompanies the film; an approved audio transcript/caption file was not supplied and should be added for spoken-audio accessibility.
+- FORME and STILL STUDIO are explicitly labelled self-initiated concepts. They are not claims of commissioned client work or measured results.
 - The client-stories section intentionally contains no invented testimonials, logos, statistics or awards. Replace it with approved real material when available.
 - Set `VITE_INSTAGRAM_URL`, `VITE_LINKEDIN_URL` and/or `VITE_X_URL` to verified HTTPS profiles to display footer social links. Empty values omit the links. Vite variables are applied at build time.
 - Metadata, robots.txt, semantic landmarks, one H1, local social preview and organization structured data are included. After confirming the production domain, add an absolute canonical URL, `og:url`, and an absolute `og:image` URL to `index.html`.

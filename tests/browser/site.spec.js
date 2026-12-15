@@ -204,3 +204,53 @@ test("page and project dialog have no serious accessibility violations", async (
   await page.locator(".project-image").first().click();
   await scan();
 });
+
+test("AI video loads on demand, plays inline and preselects cinematic ads", async ({
+  page,
+}) => {
+  const videoRequests = [];
+  page.on("request", (request) => {
+    if (request.url().includes("/videos/video1.mp4"))
+      videoRequests.push(request.url());
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await expect(page.locator("video")).toHaveCount(0);
+  expect(videoRequests).toHaveLength(0);
+  await page.getByRole("button", { name: "Motion", exact: true }).click();
+  await expect(page.locator(".project")).toHaveCount(1);
+  await page
+    .getByRole("button", {
+      name: "Explore CRESGROW: A product story, brought to life.",
+    })
+    .click();
+  const video = page.locator(".project-video");
+  await expect(video).toBeVisible();
+  await expect(video).toHaveAttribute("playsinline", "");
+  await expect(video).toHaveAttribute("controls", "");
+  await expect
+    .poll(() =>
+      video.evaluate(
+        (element) => Number.isFinite(element.duration) && element.duration > 43,
+      ),
+    )
+    .toBe(true);
+  await video.evaluate(async (element) => {
+    element.muted = true;
+    await element.play();
+  });
+  await expect
+    .poll(() => video.evaluate((element) => element.currentTime))
+    .toBeGreaterThan(0);
+  await video.evaluate((element) => element.pause());
+  await page
+    .getByRole("button", { name: "Create something like this" })
+    .click();
+  await expect(page.locator("video")).toHaveCount(0);
+  await expect(page.locator(".service-option input").first()).toBeChecked();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+});

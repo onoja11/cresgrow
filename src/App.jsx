@@ -9,6 +9,7 @@ import {
   X,
   Check,
   LoaderCircle,
+  Play,
 } from "lucide-react";
 import "./App.css";
 
@@ -35,7 +36,7 @@ const services = [
       "AI visuals & cinematic editing",
       "Platform-ready ad formats",
     ],
-    visual: "cinema",
+    visual: "ai-video",
   },
   {
     name: "UGC Ads",
@@ -88,6 +89,19 @@ const services = [
 ];
 const projects = [
   {
+    title: "A product story, brought to life.",
+    brand: "CRESGROW",
+    category: "Motion",
+    type: "AI video · Product storytelling · 43 seconds",
+    visual: "ai-video",
+    video: "/videos/video1.mp4",
+    services: [0],
+    summary:
+      "An example of our AI video work featuring Tangem. Cinematic product close-ups, atmospheric lighting and a clear visual sequence turn a product into a story worth watching.",
+    deliverables:
+      "The film moves from an early crypto desk setup and handwritten recovery phrases to close-ups of a Tangem card, a card-and-phone interaction and a final product shot.",
+  },
+  {
     title: "A little closer to nature.",
     brand: "FORME",
     category: "Branding",
@@ -110,18 +124,6 @@ const projects = [
       "A website concept for an architecture studio. An image-led layout gives the spaces room to speak, while clear project navigation and a direct inquiry journey help visitors take the next step.",
     deliverables:
       "Responsive homepage direction, project layout and content hierarchy.",
-  },
-  {
-    title: "Go beyond the ordinary.",
-    brand: "OFFGRID",
-    category: "Motion",
-    type: "Cinematic ad direction · Campaign concept",
-    visual: "offgrid",
-    services: [0, 1],
-    summary:
-      "An outdoor campaign concept exploring the pull of the unknown. A cinematic key visual, a concise headline and a three-beat story establish a direction for a future AI-assisted film and social cutdowns.",
-    deliverables:
-      "Campaign key visual, narrative treatment and social ad direction. This is a concept study, not a completed film.",
   },
 ];
 const faqs = [
@@ -175,6 +177,25 @@ function SectionLabel({ children, number }) {
 }
 
 function Artwork({ type }) {
+  if (type === "ai-video")
+    return (
+      <div className="artwork art-ai-video">
+        <img
+          src="/images/ai-video-poster.jpg"
+          alt="Close-up of a Tangem card from Cresgrow’s AI video"
+          width="640"
+          height="360"
+          loading="lazy"
+        />
+        <span className="art-caption">CRESGROW / CINEMATIC AI VIDEO</span>
+        <span className="video-play">
+          <Play size={23} fill="currentColor" />
+          <span>Watch the film</span>
+        </span>
+        <span className="art-bottom">A PRODUCT STORY, BROUGHT TO LIFE.</span>
+        <span className="concept-label">00:43 / AI VIDEO</span>
+      </div>
+    );
   if (type === "forme" || type === "brand")
     return (
       <div
@@ -536,6 +557,7 @@ function InquiryForm({ selected, setSelected }) {
 
 function ProjectDialog({ project, onClose, inquire }) {
   const dialog = useRef(null);
+  const [videoFailed, setVideoFailed] = useState(false);
   useEffect(() => {
     const previousFocus = document.activeElement;
     const element = dialog.current;
@@ -566,20 +588,56 @@ function ProjectDialog({ project, onClose, inquire }) {
         >
           <X />
         </button>
-        <Artwork type={project.visual} />
+        {project.video ? (
+          <video
+            className="project-video"
+            controls
+            playsInline
+            preload="metadata"
+            poster="/images/ai-video-poster.jpg"
+            aria-label="Cresgrow AI video featuring Tangem"
+            aria-describedby="video-description"
+          >
+            <source
+              src={project.video}
+              type="video/mp4"
+              onError={() => setVideoFailed(true)}
+            />
+            Your browser does not support this video.{" "}
+            <a href={project.video}>Open the AI video</a>.
+          </video>
+        ) : (
+          <Artwork type={project.visual} />
+        )}
         <div className="dialog-copy">
-          <div className="eyebrow">INDEPENDENT CONCEPT / {project.brand}</div>
+          {videoFailed && (
+            <p role="status">
+              The video could not load.{" "}
+              <a className="text-link" href={project.video}>
+                Open the video directly <ArrowUpRight size={16} />
+              </a>
+            </p>
+          )}
+          <div className="eyebrow">
+            {project.video
+              ? "AI VIDEO / OUR WORK"
+              : `INDEPENDENT CONCEPT / ${project.brand}`}
+          </div>
           <h2 id="project-title">{project.title}</h2>
           <p>{project.summary}</p>
-          <p>
-            <strong>The exploration</strong>
+          <p id={project.video ? "video-description" : undefined}>
+            <strong>
+              {project.video ? "About the film" : "The exploration"}
+            </strong>
             <br />
             {project.deliverables}
           </p>
-          <p className="concept-disclaimer">
-            Self-initiated creative exploration. Not commissioned client work or
-            a claim of campaign results.
-          </p>
+          {!project.video && (
+            <p className="concept-disclaimer">
+              Self-initiated creative exploration. Not commissioned client work
+              or a claim of campaign results.
+            </p>
+          )}
           <button
             className="button button-dark"
             onClick={() => {
@@ -806,14 +864,26 @@ export default function App() {
                 ))}
               </div>
               <div className="service-visual">
-                <Artwork
-                  key={activeService}
-                  type={services[activeService]?.visual || "cinema"}
-                />
+                {activeService === 0 ? (
+                  <button
+                    className="project-image"
+                    onClick={() => setProject(projects[0])}
+                    aria-label="Watch our cinematic AI video"
+                  >
+                    <Artwork type="ai-video" />
+                  </button>
+                ) : (
+                  <Artwork
+                    key={activeService}
+                    type={services[activeService]?.visual || "cinema"}
+                  />
+                )}
                 <div className="visual-caption">
                   <span>IMAGINATION, WITH INTENTION.</span>
                   <span>
-                    CREATIVE EXPLORATION / 0{Math.max(activeService, 0) + 1}
+                    {activeService === 0
+                      ? "AI VIDEO / 00:43"
+                      : `CREATIVE EXPLORATION / 0${Math.max(activeService, 0) + 1}`}
                   </span>
                 </div>
               </div>
@@ -830,7 +900,9 @@ export default function App() {
         </section>
         <section id="work" className="section work-section">
           <div className="container">
-            <SectionLabel number="02">CREATIVE EXPLORATIONS</SectionLabel>
+            <SectionLabel number="02">
+              OUR WORK & CREATIVE EXPLORATIONS
+            </SectionLabel>
             <div className="section-heading">
               <h2>
                 A glimpse of
@@ -840,7 +912,8 @@ export default function App() {
               <p>
                 Different worlds. The same attention to detail.
                 <br />
-                Explore our independent concepts in brand, digital and motion.
+                Watch our AI video work and explore independent concepts in
+                brand and digital.
               </p>
             </div>
             <div className="work-toolbar">
@@ -853,12 +926,14 @@ export default function App() {
                     onClick={() => setFilter(item)}
                   >
                     {item}
-                    {item === "All work" && <span>03</span>}
+                    {item === "All work" && (
+                      <span>{String(projects.length).padStart(2, "0")}</span>
+                    )}
                   </button>
                 ))}
               </div>
               <span className="work-note">
-                SELF-INITIATED CONCEPTS, NOT CLIENT COMMISSIONS
+                AI VIDEO WORK. CLEARLY LABELLED DESIGN CONCEPTS.
               </span>
             </div>
             <div
@@ -886,7 +961,7 @@ export default function App() {
                         <span className="project-client">
                           {p.brand}{" "}
                           <span>
-                            / CONCEPT{" "}
+                            / {p.video ? "AI VIDEO" : "CONCEPT"}{" "}
                             {String(projects.indexOf(p) + 1).padStart(2, "0")}
                           </span>
                         </span>
