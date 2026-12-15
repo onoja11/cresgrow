@@ -1173,7 +1173,7 @@ export default function App() {
               <a href="#contact">
                 Start a project <ArrowUpRight size={13} />
               </a>
-              <span>Jos, Nigeria</span>
+              <span>Abuja, Nigeria</span>
             </div>
           </div>
           <div className="footer-bottom">
