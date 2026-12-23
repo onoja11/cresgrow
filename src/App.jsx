@@ -535,12 +535,12 @@ function InquiryForm({ selected, setSelected }) {
             <p>
               Online delivery is currently unavailable. Send your prepared brief
               through your email app, or download it and email
-              hello@cresgrow.com.
+              cresgrow.co@gmail.com.
             </p>
             <div className="fallback-actions">
               <a
                 className="text-link"
-                href={`mailto:hello@cresgrow.com?subject=${encodeURIComponent("New project inquiry — Cresgrow")}&body=${encodeURIComponent(draft)}`}
+                href={`mailto:cresgrow.co@gmail.com?subject=${encodeURIComponent("New project inquiry — Cresgrow")}&body=${encodeURIComponent(draft)}`}
               >
                 Open email draft <ArrowUpRight size={16} />
               </a>
@@ -1140,7 +1140,7 @@ export default function App() {
                 <em>Honest answers.</em>
               </h2>
               <p>Something else on your mind?</p>
-              <a href="mailto:hello@cresgrow.com" className="text-link">
+              <a href="mailto:cresgrow.co@gmail.com" className="text-link">
                 Ask us directly <ArrowUpRight size={17} />
               </a>
             </div>
@@ -1178,8 +1178,8 @@ export default function App() {
                   picture. Tell us where you want to go, and let’s work out how
                   to get there.
                 </p>
-                <a className="contact-email" href="mailto:hello@cresgrow.com">
-                  hello@cresgrow.com <ArrowUpRight size={22} />
+                <a className="contact-email" href="mailto:cresgrow.co@gmail.com">
+                  cresgrow.co@gmail.com <ArrowUpRight size={22} />
                 </a>
                 <div className="contact-location">
                   <span className="tiny-square" />
@@ -1242,8 +1242,8 @@ export default function App() {
                   {name} <ArrowUpRight size={13} />
                 </a>
               ))}
-              <a href="mailto:hello@cresgrow.com">
-                hello@cresgrow.com <ArrowUpRight size={13} />
+              <a href="mailto:cresgrow.co@gmail.com">
+                cresgrow.co@gmail.com <ArrowUpRight size={13} />
               </a>
               <a href="#contact">
                 Start a project <ArrowUpRight size={13} />
