@@ -441,7 +441,6 @@ p {
   border: 1px solid currentColor;
   padding: 6px 8px;
   border-radius: 2px;
-  opacity: 0.8;
   z-index: 2;
 }
 .art-offgrid {
@@ -743,7 +742,7 @@ p {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #7d895e;
+  background: #4f633f;
   color: white;
 }
 .ugc-product {
@@ -2538,5 +2537,665 @@ p {
   }
   .art-ai-video .concept-label {
     font-size: 7px;
+  }
+}
+
+/* ---------- Interior pages: shared headings, breadcrumbs and new sections ---------- */
+
+.services-section h1,
+.work-section h1,
+.process-section h1,
+.article-page h1,
+.not-found-section h1 {
+  font-weight: 500;
+  font-size: clamp(38px, 4.3vw, 62px);
+  letter-spacing: -2.7px;
+  line-height: 1.06;
+}
+
+.services-section h1 em,
+.work-section h1 em,
+.process-section h1 em,
+.not-found-section h1 em {
+  letter-spacing: -1.6px;
+}
+
+.section-heading > div > p {
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 430px;
+  margin-top: 22px;
+  line-height: 1.75;
+}
+
+.faq-layout h1 {
+  font-size: 46px;
+  margin: 30px 0;
+  font-weight: 500;
+  letter-spacing: -2.7px;
+  line-height: 1.06;
+}
+
+.about-layout h1 {
+  font-size: clamp(40px, 4.45vw, 64px);
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -2.7px;
+}
+
+.about-layout h1 em {
+  color: var(--lime);
+}
+
+.contact-copy h1 {
+  position: relative;
+  font-size: 58px;
+  font-weight: 500;
+  letter-spacing: -2.7px;
+  line-height: 1.06;
+}
+
+.contact-copy h1 em {
+  color: var(--lime);
+}
+
+.breadcrumbs {
+  background: #f0f1e7;
+  border-bottom: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.breadcrumbs .container {
+  padding: 13px 0;
+}
+
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.breadcrumbs a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.breadcrumbs [aria-current="page"] {
+  color: var(--ink);
+}
+
+/* Service overview accordion heading uses h2 for correct heading hierarchy. */
+.service-item .service-heading {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: normal;
+  line-height: 1.3;
+}
+
+.service-item .service-heading > button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 19px;
+  padding: 23px 0;
+  background: none;
+  font-size: 22px;
+  letter-spacing: -0.6px;
+  font-weight: 500;
+}
+
+.service-item .service-heading > button > svg {
+  margin-left: auto;
+}
+
+.service-item .service-heading small {
+  font-size: 8px;
+  letter-spacing: 1px;
+  margin-left: 9px;
+  white-space: nowrap;
+}
+
+.service-item.active .service-heading {
+  color: var(--green);
+}
+
+.service-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.service-heading-row .service-heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.service-explore {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: inherit;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.service-explore:hover {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--lime);
+}
+
+/* Dedicated service pages */
+.service-hero {
+  padding: 72px 0 86px;
+  background: linear-gradient(180deg, #f4f4ea 0%, var(--paper) 100%);
+}
+
+.service-hero-layout {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 72px;
+  align-items: center;
+}
+
+.service-hero-content h1 {
+  font-size: clamp(42px, 5vw, 72px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -3px;
+  margin-top: 26px;
+}
+
+.service-hero-description {
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--muted);
+  margin-top: 26px;
+  max-width: 620px;
+}
+
+.service-hero-meta {
+  margin-top: 30px;
+}
+
+.service-deliverables h2 {
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #59634e;
+}
+
+.service-deliverables ul {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.service-deliverables li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.service-deliverables li svg {
+  color: #557138;
+  margin-top: 2px;
+}
+
+.service-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 22px;
+  margin-top: 34px;
+}
+
+.service-hero-visual .artwork {
+  height: 430px;
+  border-radius: 4px;
+}
+
+.service-benefits {
+  background: #eeefe6;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.benefit-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 26px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.benefit-number {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 34px;
+  line-height: 1;
+  color: #557138;
+  flex-shrink: 0;
+}
+
+.benefit-card p {
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.service-process .process-step {
+  min-width: 0;
+}
+
+.process-details {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+}
+
+.process-details li {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.process-details li::before {
+  content: "·";
+  margin-right: 7px;
+  color: #557138;
+}
+
+.service-faq {
+  background: #f0f1e7;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.service-faq .faq-list {
+  max-width: 880px;
+}
+
+.related-services .related-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.related-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fdfdf8;
+  transition:
+    transform 0.2s,
+    border-color 0.2s;
+}
+
+.related-card:hover {
+  transform: translateY(-3px);
+  border-color: #8a9c7b;
+}
+
+.related-card h3 {
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: -0.6px;
+}
+
+.related-card p {
+  font-size: 13px;
+  color: var(--muted);
+  flex: 1;
+}
+
+.related-card > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.service-cta {
+  background: var(--green);
+  color: var(--paper);
+  padding: 85px 0;
+}
+
+.cta-content {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.service-cta h2 em {
+  color: var(--lime);
+}
+
+.service-cta p {
+  color: #c8d4c3;
+  font-size: 14px;
+  margin: 22px auto 0;
+  max-width: 500px;
+}
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.service-cta .text-link {
+  color: var(--paper);
+}
+
+/* Work page caption uses h2 for hierarchy */
+.project-caption h2 {
+  font-size: 23px;
+  letter-spacing: -0.7px;
+  font-weight: 500;
+  margin: 9px 0 5px;
+}
+
+.project-caption h2 button {
+  background: none;
+  text-align: left;
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+/* 404 and article templates */
+.not-found-section {
+  padding: 150px 0;
+  min-height: 58vh;
+}
+
+.not-found-section h1 {
+  margin-top: 26px;
+  max-width: 760px;
+}
+
+.not-found-section p {
+  margin-top: 24px;
+  max-width: 600px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  margin-top: 36px;
+}
+
+.article-page {
+  padding: 85px 0 110px;
+}
+
+.article-layout {
+  max-width: 800px;
+}
+
+.article-page h1 {
+  margin-top: 24px;
+}
+
+.article-meta {
+  margin-top: 18px;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+}
+
+.article-summary {
+  margin-top: 24px;
+  font-size: 18px;
+  color: var(--muted);
+}
+
+.article-body {
+  margin-top: 38px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.article-body p,
+.article-body li {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #384238;
+}
+
+.article-body h2 {
+  font-size: 32px;
+  letter-spacing: -1px;
+  margin-top: 14px;
+}
+
+.article-body h3 {
+  font-size: 22px;
+  font-weight: 500;
+  margin-top: 10px;
+}
+
+.article-body ul {
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.article-body blockquote {
+  margin: 0;
+  padding: 18px 24px;
+  border-left: 3px solid var(--green);
+  background: #eeefe6;
+  font-size: 16px;
+}
+
+.case-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.case-result {
+  border: 1px solid var(--line);
+  padding: 20px;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.case-result strong {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 34px;
+  font-weight: 400;
+  color: #49613d;
+}
+
+.case-result span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+@media (max-width: 1100px) {
+  .service-hero-layout {
+    gap: 42px;
+  }
+  .service-hero-visual .artwork {
+    height: 380px;
+  }
+  .contact-copy h1 {
+    font-size: 49px;
+  }
+  .service-item .service-heading > button {
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 800px) {
+  .section-heading > div > p {
+    max-width: 100%;
+    margin-top: 18px;
+    font-size: 12px;
+  }
+  .service-hero {
+    padding: 52px 0 62px;
+  }
+  .service-hero-layout {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+  .service-hero-visual .artwork {
+    height: 340px;
+  }
+  .benefits-grid,
+  .related-services .related-grid {
+    grid-template-columns: 1fr;
+  }
+  .about-layout h1 {
+    font-size: 40px;
+    letter-spacing: -2px;
+  }
+  .faq-layout h1 {
+    margin: 23px 0;
+    font-size: 43px;
+  }
+  .contact-copy h1 {
+    font-size: 40px;
+    letter-spacing: -1.8px;
+  }
+  .service-item .service-heading > button {
+    font-size: 17px;
+    gap: 10px;
+    letter-spacing: -0.4px;
+    padding: 21px 0;
+  }
+  .service-item .service-heading small {
+    display: block;
+    margin: 5px 0 0;
+    font-size: 7px;
+  }
+  .project-caption h2 {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .services-section h1,
+  .work-section h1,
+  .process-section h1,
+  .article-page h1,
+  .not-found-section h1 {
+    font-size: 43px;
+    letter-spacing: -2px;
+  }
+  .faq-layout h1 {
+    font-size: 43px;
+  }
+  .about-layout h1 {
+    font-size: 46px;
+  }
+  .contact-copy h1 {
+    font-size: 47px;
+    letter-spacing: -2px;
+  }
+  .service-item .service-heading > button {
+    font-size: 21px;
+    gap: 17px;
+    padding: 22px 0;
+  }
+  .service-item .service-heading small {
+    display: inline;
+    font-size: 7px;
+    margin-left: 8px;
+  }
+  .service-hero-content h1 {
+    font-size: clamp(38px, 10vw, 52px);
+    letter-spacing: -2px;
+  }
+  .service-hero-description {
+    font-size: 14px;
+  }
+  .service-hero-visual .artwork {
+    height: 290px;
+  }
+  .benefit-card,
+  .related-card {
+    padding: 21px;
+  }
+  .project-caption h2 {
+    font-size: 23px;
+  }
+  .breadcrumbs {
+    font-size: 10px;
+  }
+  .not-found-section {
+    padding: 95px 0;
+  }
+  .not-found-section p {
+    font-size: 13px;
+  }
+  .service-cta {
+    padding: 65px 0;
+  }
+  .cta-content h2 {
+    font-size: 40px;
+  }
+}
+
+@media (max-width: 360px) {
+  .contact-copy h1 {
+    font-size: 41px;
+  }
+  .service-item .service-heading > button {
+    font-size: 19px;
   }
 }

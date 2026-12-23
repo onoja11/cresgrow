@@ -5,12 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/build.js",
+    "build:client": "vite build",
+    "build:static": "node scripts/build.js",
+    "verify:seo": "node scripts/validate-seo.js",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test": "node --test tests/inquiry.test.mjs",
+    "test": "node --test tests/inquiry.test.mjs tests/seo.test.mjs",
     "test:browser": "playwright test",
-    "format": "prettier --write src/App.jsx src/App.css src/index.css api/inquiry.js tests playwright.config.js index.html"
+    "format": "prettier --write src/**/*.jsx src/**/*.css api/inquiry.js tests/**/*.js tests/**/*.mjs playwright.config.js index.html scripts/*.js"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.2",
@@ -18,6 +21,7 @@
     "lucide-react": "^1.24.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
+    "react-router-dom": "^7.18.8",
     "tailwindcss": "^4.3.2"
   },
   "devDependencies": {
@@ -31,6 +35,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.3",
     "globals": "^17.7.0",
+    "playwright": "^1.66.0",
     "prettier": "^3.10.3",
     "vite": "^8.1.1"
   }

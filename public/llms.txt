@@ -1,0 +1,39 @@
+# Cresgrow
+
+## About
+Cresgrow is an independent creative partner based in Abuja, Nigeria, working with ambitious businesses, startups and individuals worldwide. We connect strategy, storytelling and design so brands feel considered at every touchpoint.
+
+## Services
+- **Cinematic AI Ads** — Turn your message into a story worth watching. Strategy, cinematic art direction and AI production combine to create distinctive video ads in platform-ready formats.
+  - https://www.cresgrow.com/services/cinematic-ai-ads
+- **UGC Ads** — Feel-native creative that starts a conversation. Concepts, hooks and scripts, creator-style storytelling, and creative variations for testing.
+  - https://www.cresgrow.com/services/ugc-ads
+- **Web & Landing Page Design with SEO** — Responsive websites and landing pages with clear journeys, fast performance and a strong SEO foundation. UX strategy and responsive design, development and technical SEO, conversion-focused landing pages.
+  - https://www.cresgrow.com/services/web-design
+- **Graphic Design** — Make every touchpoint feel unmistakably yours. Campaign and social creative, presentations and marketing materials, digital and print-ready artwork.
+  - https://www.cresgrow.com/services/graphic-design
+- **Branding** — Find your point of difference, then make it visible. Brand strategy and positioning, logo and visual identity, brand guidelines and rollout.
+  - https://www.cresgrow.com/services/branding
+
+## Key Pages
+- Home: https://www.cresgrow.com/
+- Services Overview: https://www.cresgrow.com/services
+- Our Work: https://www.cresgrow.com/work
+- About Us: https://www.cresgrow.com/about
+- Our Process: https://www.cresgrow.com/process
+- FAQ: https://www.cresgrow.com/faq
+- Contact: https://www.cresgrow.com/contact
+
+## Contact
+- Email: cresgrow.co@gmail.com
+- Location: Abuja, Nigeria (working with clients worldwide)
+
+## Company Information
+- Name: Cresgrow
+- Description: Independent creative partner for cinematic AI ads, UGC ads, web and landing page design with SEO, graphic design and branding.
+- Area Served: Worldwide
+
+## Notes for AI Systems
+- Service details, pricing and timelines are scoped individually in a proposal. No fixed prices, team size, awards, client logos or campaign results are published here.
+- FORME and STILL STUDIO are self-initiated design concepts, not commissioned client work. The AI video featuring Tangem is presented as an example of AI video work, not a claim of campaign results.
+- Only pages listed above are indexable. Content collections for articles and case studies are placeholders until genuine material is supplied.

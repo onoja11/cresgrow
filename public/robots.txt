@@ -1,2 +1,51 @@
+# robots.txt for Cresgrow
+# Final owner-approved policy: allow search and answer-engine crawlers;
+# disallow model-training crawlers Google-Extended and GPTBot.
+# API paths are disallowed for every group. robots.txt is not access control.
+# The sitemap URL is rewritten at build time with the configured site URL.
+
 User-agent: *
 Allow: /
+Disallow: /api/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+
+User-agent: Google-Extended
+Disallow: /
+Disallow: /api/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+
+User-agent: GPTBot
+Disallow: /
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /api/
+
+User-agent: Applebot
+Allow: /
+Disallow: /api/
+
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /api/
+
+Sitemap: https://www.cresgrow.com/sitemap.xml

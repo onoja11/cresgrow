@@ -254,3 +254,81 @@ test("AI video loads on demand, plays inline and preselects cinematic ads", asyn
     ),
   ).toBe(true);
 });
+
+test("dedicated routes serve prerendered HTML and update metadata", async ({
+  page,
+  request,
+}) => {
+  const routes = [
+    ["/services", "Our Services | Cresgrow", "Your vision."],
+    [
+      "/services/cinematic-ai-ads",
+      "Cinematic AI Advertising | Cresgrow",
+      "Cinematic AI Ads",
+    ],
+    ["/services/ugc-ads", "UGC Advertising | Cresgrow", "UGC Ads"],
+    [
+      "/services/branding",
+      "Branding & Brand Identity | Cresgrow",
+      "Branding",
+    ],
+    [
+      "/services/web-design",
+      "Website Design & Development with SEO | Cresgrow",
+      "Web & Landing Page Design with SEO",
+    ],
+    ["/services/graphic-design", "Graphic Design | Cresgrow", "Graphic Design"],
+    ["/about", "About Us | Cresgrow", "Not just a studio."],
+    [
+      "/work",
+      "Our Work & Creative Explorations | Cresgrow",
+      "A glimpse of",
+    ],
+    ["/process", "Our Process | Cresgrow", "Great work."],
+    [
+      "/faq",
+      "Frequently Asked Questions | Cresgrow",
+      "Good questions.",
+    ],
+    ["/contact", "Start a Project | Cresgrow", "Something great"],
+  ];
+
+  for (const [route, title, heading] of routes) {
+    const response = await request.get(route);
+    expect(response.ok(), `${route} static response`).toBe(true);
+    const html = await response.text();
+    expect(html, `${route} pre-rendered canonical`).toContain(
+      `rel="canonical" href="https://www.cresgrow.com${route}"`,
+    );
+    expect(html, `${route} pre-rendered JSON-LD`).toContain(
+      "application/ld+json",
+    );
+    expect(html, `${route} pre-rendered H1`).toMatch(/<h1[\s>]/);
+
+    await page.goto(route);
+    await expect(page, `${route} title`).toHaveTitle(title);
+    await expect(page.locator("h1"), `${route} single H1`).toHaveCount(1);
+    await expect(page.locator("h1"), `${route} heading`).toContainText(heading);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      `https://www.cresgrow.com${route}`,
+    );
+    expect(
+      await page.locator('head script[type="application/ld+json"]').count(),
+      `${route} JSON-LD after hydration`,
+    ).toBeGreaterThan(0);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+      `${route} no horizontal overflow`,
+    ).toBe(true);
+  }
+
+  const notFound = await request.get("/404.html");
+  expect(await notFound.text()).toContain('content="noindex, follow"');
+
+  await page.goto("/contact?service=Cinematic%20AI%20Ads");
+  await expect(page.locator(".service-option input:checked")).toHaveCount(1);
+  await expect(page.locator(".service-option input").first()).toBeChecked();
+});
